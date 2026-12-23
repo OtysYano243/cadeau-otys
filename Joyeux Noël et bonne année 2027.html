@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Joyeux Noël et bonne année 2027</title>
+<meta name="claude:search" content="Carte de vœux animée en français pour Noël et la nouvelle année 2027. Sapin illuminé, neige qui tombe et feux d'artifice quand on touche le bouton. Carte de voeux, e-card à partager par lien.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Une seule colonne centrée : sapin, vœux, bouton. Thème nuit assumé. */
+:root{--nuit:#0b1a33;--nuit2:#17315c;--neige:#f4f7ff;--or:#ffd36b;--rouge:#e5484d;--vert:#1f7a55;color-scheme:dark}
+body{background:radial-gradient(120% 80% at 50% 0,var(--nuit2),var(--nuit) 70%) fixed var(--nuit);color:var(--neige);font:17px/1.6 Nunito,system-ui,sans-serif;text-align:center;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{max-width:34rem;margin:0 auto;padding-block:1.5rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+svg{width:min(62%,230px);height:auto}
+.l{animation:clig 1.8s ease-in-out infinite}
+.l:nth-of-type(3n){animation-delay:.6s}.l:nth-of-type(3n+1){animation-delay:1.2s}
+@keyframes clig{50%{opacity:.35}}
+h1{font:400 clamp(2.8rem,13vw,4.6rem)/1.15 "Great Vibes",cursive;margin:.6rem 0 0;color:var(--or);text-wrap:balance}
+h2{font-size:1.35rem;font-weight:800;margin:.2rem 0 1.2rem}
+p{margin:0 auto 1rem;max-width:30rem;text-wrap:pretty}
+.sign{font:400 2rem "Great Vibes",cursive;color:var(--or)}
+button{font:800 1rem Nunito,system-ui,sans-serif;background:var(--rouge);color:#fff;border:0;border-radius:99px;padding:.85rem 1.6rem;cursor:pointer;position:relative;z-index:3}
+button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.l{animation:none}}
+</style>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<svg viewBox="0 0 200 250" role="img" aria-label="Sapin de Noël illuminé">
+<rect x="88" y="205" width="24" height="30" fill="#7a4a2b"/>
+<path fill="var(--vert)" d="M100 35 150 105H125L170 160H138L185 212H15L62 160H30L75 105H50Z"/>
+<path fill="var(--or)" d="M100 6l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z"/>
+<circle class="l" cx="92" cy="75" r="6" fill="#ffd36b"/><circle class="l" cx="113" cy="96" r="6" fill="#e5484d"/><circle class="l" cx="83" cy="128" r="6" fill="#6cc4ff"/><circle class="l" cx="122" cy="141" r="6" fill="#ffd36b"/><circle class="l" cx="65" cy="182" r="6" fill="#e5484d"/><circle class="l" cx="104" cy="171" r="6" fill="#f4f7ff"/><circle class="l" cx="140" cy="194" r="6" fill="#6cc4ff"/><circle class="l" cx="96" cy="200" r="6" fill="#ffd36b"/>
+</svg>
+<h1>Joyeux Noël</h1>
+<h2>et bonne année 2027 !</h2>
+<p>Que cette fête remplisse votre maison de joie, de paix et de bons moments avec ceux que vous aimez.</p>
+<p>Que la nouvelle année vous apporte la santé, la réussite et de beaux projets qui se réalisent.</p>
+<p class="sign">De la part d'Otys</p>
+<button id="b" type="button">Lancer les feux d'artifice 🎆</button>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,P=[];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const F=Array.from({length:calm?0:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,v:Math.random()*.7+.3,a:Math.random()*6}));
+function boom(px,py){const col=['#ffd36b','#e5484d','#6cc4ff','#8ee6a8','#ff9be0'][Math.random()*5|0];
+for(let i=0;i<60;i++){const a=i/60*6.283,s=1+Math.random()*3.5;P.push({x:px,y:py,dx:Math.cos(a)*s,dy:Math.sin(a)*s,t:1,col})}}
+document.getElementById('b').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>boom(W*(.15+Math.random()*.7),H*(.1+Math.random()*.45)),i*300)};
+(function draw(){x.clearRect(0,0,W,H);x.fillStyle='#f4f7ff';x.globalAlpha=.8;
+for(const f of F){f.y+=f.v;f.a+=.01;f.x+=Math.sin(f.a)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+for(const p of P){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;p.dx*=.98;p.t-=.013;x.globalAlpha=Math.max(p.t,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
+P=P.filter(p=>p.t>0);x.globalAlpha=1;requestAnimationFrame(draw)})();
+</script>
+
+</body></html>
