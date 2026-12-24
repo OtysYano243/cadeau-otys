@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="💝 Un cadeau pour toi, ma chérie">
+<meta property="og:description" content="Ouvre ton cadeau de Noël, mon amour.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>body{margin:0}[hidden]{display:none!important}#cri{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:16px;text-align:center;font:800 clamp(2.6rem,13vw,5rem)/1.15 Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 0 6px #0b1a33,0 4px 0 #a3121d,0 8px 24px #000;white-space:pre-line;animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.2)}}
+@media (prefers-reduced-motion:reduce){#cri{animation:none}}
+</style>
+<title>Pour ma chérie</title>
+<meta name="claude:search" content="Carte de vœux animée en français pour Noël et la nouvelle année 2027. Sapin illuminé, neige qui tombe et feux d'artifice quand on touche le bouton. Carte de voeux, e-card à partager par lien.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Une seule colonne centrée : sapin, vœux, bouton. Thème nuit assumé. */
+:root{--nuit:#2a0716;--nuit2:#6b1335;--neige:#f4f7ff;--or:#ffd36b;--rouge:#e5484d;--vert:#1f7a55;color-scheme:dark}
+body{background:radial-gradient(120% 80% at 50% 0,var(--nuit2),var(--nuit) 70%) fixed var(--nuit);color:var(--neige);font:17px/1.6 Nunito,system-ui,sans-serif;text-align:center;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#decompte{font:800 9rem/1 Nunito,system-ui,sans-serif;color:var(--or);margin:0;text-align:center}
+.sur{max-width:19rem;font-size:.95rem;background:#ffffff14;border-radius:14px;padding:.7rem 1rem;margin:0;text-align:center}
+main{max-width:34rem;margin:0 auto;padding-block:1.5rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+svg{width:min(78%,300px);height:auto;filter:drop-shadow(0 12px 18px #0008)}
+.l{animation:clig 1.8s ease-in-out infinite}
+.l:nth-of-type(3n){animation-delay:.6s}.l:nth-of-type(3n+1){animation-delay:1.2s}
+@keyframes clig{50%{opacity:.35}}
+h1{font:400 clamp(2.8rem,13vw,4.6rem)/1.15 "Great Vibes",cursive;margin:.6rem 0 0;color:var(--or);text-wrap:balance}
+h2{font-size:1.35rem;font-weight:800;margin:.2rem 0 1.2rem}
+p{margin:0 auto 1rem;max-width:30rem;text-wrap:pretty}
+.sign{font:400 2rem "Great Vibes",cursive;color:var(--or)}
+button{font:800 1rem Nunito,system-ui,sans-serif;background:var(--rouge);color:#fff;border:0;border-radius:99px;padding:.85rem 1.6rem;cursor:pointer;position:relative;z-index:3}
+button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.l{animation:none}}
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:24px;background:radial-gradient(circle at 50% 40%,var(--nuit2),var(--nuit) 75%)}
+#cadeau{font-size:6rem;line-height:1;animation:saut 1.4s ease-in-out infinite}
+@keyframes saut{50%{transform:translateY(-12px) rotate(-5deg)}}
+#qui{font-weight:800;font-size:1.3rem;margin:1rem 0 0}
+.compte{margin:1.5rem auto;padding:.8rem;border:1px solid #ffd36b66;border-radius:14px}
+.compte b{display:block;font-size:1.6rem;color:var(--or);font-variant-numeric:tabular-nums}
+.boutons{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.alt{background:#ffffff1f}
+.transfert{margin-top:2rem;padding:1.2rem;background:#ffffff12;border-radius:18px}
+input{box-sizing:border-box;width:100%;font:600 1rem Nunito,system-ui,sans-serif;padding:.8rem 1rem;border-radius:12px;border:2px solid #ffd36b88;background:var(--nuit);color:var(--neige);margin:.3rem 0 .8rem;text-align:center;position:relative;z-index:3}
+#lien{font-size:.85rem;word-break:break-all;user-select:all;margin-top:.8rem}
+a{color:var(--or);position:relative;z-index:3}
+footer{margin-top:2rem}
+@media (prefers-reduced-motion:reduce){#cadeau{animation:none}}
+#voeu{min-height:3.2em;font-weight:800;color:var(--or)}
+#revoir{margin-top:1rem}
+.astuce{font-size:.85rem;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="intro"><div id="cadeau" aria-hidden="true">🎁</div>
+<p><strong id="annonce">Ma chérie, une surprise t'attend !</strong></p>
+<p class="sur" id="sur">✅ N'aie pas peur, c'est bien moi : juste un cadeau pour toi.</p>
+<p id="decompte" aria-live="assertive" hidden></p>
+<button id="ouvrir" type="button">Ouvrir mon cadeau 💝</button></div>
+<div id="cri" role="status" hidden></div>
+<main>
+<svg viewBox="0 0 240 290" role="img" aria-label="Sapin de Noël illuminé"><defs><linearGradient id="sa" x1="0" x2="1"><stop offset="0" stop-color="#0c4a36"/><stop offset=".45" stop-color="#2fa374"/><stop offset="1" stop-color="#083527"/></linearGradient><radialGradient id="ha"><stop offset="0" stop-color="#ffd36b" stop-opacity=".5"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient><radialGradient id="o0" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd86b"/><stop offset="1" stop-color="#c98a10"/></radialGradient><radialGradient id="o1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff5a5f"/><stop offset="1" stop-color="#a3121d"/></radialGradient><radialGradient id="o2" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#5cc2ff"/><stop offset="1" stop-color="#14629e"/></radialGradient><radialGradient id="o3" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff8fd0"/><stop offset="1" stop-color="#b02a78"/></radialGradient></defs><circle cx="120" cy="45" r="44" fill="url(#ha)"/><ellipse cx="120" cy="272" rx="92" ry="11" fill="#f4f7ff" opacity=".22"/><rect x="106" y="232" width="28" height="38" rx="4" fill="#6b3f24"/><path d="M120 158C146.0 197.6 182.4 228.4 224 246Q203.2 228 182.4 246Q161.6 228 140.8 246Q120.00000000000001 228 99.20000000000002 246Q78.39999999999999 228 57.59999999999999 246Q36.8 228 15.999999999999993 246C57.6 228.4 94.0 197.6 120 158Z" fill="url(#sa)"/><path d="M62.8 219.6Q120 242 177.2 209.04" fill="none" stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M120 112C141.0 148.9 170.4 177.60000000000002 204 194Q187.2 176 170.4 194Q153.6 176 136.8 194Q120.00000000000001 176 103.20000000000002 194Q86.39999999999999 176 69.6 194Q52.8 176 35.99999999999999 194C69.6 177.60000000000002 99.0 148.9 120 112Z" fill="url(#sa)"/><path d="M73.8 169.4Q120 190 166.2 159.56" fill="none" stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M120 72C136.0 105.30000000000001 158.4 131.2 184 146Q171.2 128 158.4 146Q145.6 128 132.8 146Q120.00000000000001 128 107.20000000000002 146Q94.39999999999999 128 81.6 146Q68.8 128 55.99999999999999 146C81.6 131.2 104.0 105.30000000000001 120 72Z" fill="url(#sa)"/><path d="M84.8 123.8Q120 142 155.2 114.92" fill="none" stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M120 38C131.0 65.9 146.4 87.6 164 100Q155.2 82 146.4 100Q137.6 82 128.8 100Q120.00000000000001 82 111.20000000000002 100Q102.39999999999999 82 93.6 100Q84.8 82 76.0 100C93.6 87.6 109.0 65.9 120 38Z" fill="url(#sa)"/><path d="M95.8 81.4Q120 96 144.2 73.96000000000001" fill="none" stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="108" cy="82" r="7.5" fill="url(#o0)"/><circle class="l" cx="121" cy="91" r="2.4" fill="#fff6c9"/><circle cx="134" cy="104" r="7.5" fill="url(#o1)"/><circle class="l" cx="147" cy="113" r="2.4" fill="#fff6c9"/><circle cx="96" cy="135" r="7.5" fill="url(#o2)"/><circle class="l" cx="109" cy="144" r="2.4" fill="#fff6c9"/><circle cx="128" cy="150" r="7.5" fill="url(#o3)"/><circle class="l" cx="141" cy="159" r="2.4" fill="#fff6c9"/><circle cx="158" cy="168" r="7.5" fill="url(#o0)"/><circle class="l" cx="171" cy="177" r="2.4" fill="#fff6c9"/><circle cx="75" cy="185" r="7.5" fill="url(#o1)"/><circle class="l" cx="88" cy="194" r="2.4" fill="#fff6c9"/><circle cx="112" cy="196" r="7.5" fill="url(#o2)"/><circle class="l" cx="125" cy="205" r="2.4" fill="#fff6c9"/><circle cx="148" cy="215" r="7.5" fill="url(#o3)"/><circle class="l" cx="161" cy="224" r="2.4" fill="#fff6c9"/><circle cx="58" cy="230" r="7.5" fill="url(#o0)"/><circle class="l" cx="71" cy="239" r="2.4" fill="#fff6c9"/><circle cx="94" cy="228" r="7.5" fill="url(#o1)"/><circle class="l" cx="107" cy="237" r="2.4" fill="#fff6c9"/><circle cx="184" cy="232" r="7.5" fill="url(#o2)"/><circle class="l" cx="197" cy="241" r="2.4" fill="#fff6c9"/><circle cx="126" cy="236" r="7.5" fill="url(#o3)"/><circle class="l" cx="139" cy="245" r="2.4" fill="#fff6c9"/><path d="M120 10l9 21 23 2-18 15 6 23-20-13-20 13 6-23-18-15 23-2z" fill="url(#o0)" stroke="#fff2b8" stroke-width="1.5"/></svg>
+<p id="qui" hidden></p>
+<h1>Joyeux Noël, mon amour</h1>
+<h2>et bonne année 2027 !</h2>
+<p>Tu es le plus beau cadeau de mon année. Que 2027 nous garde unis, heureux et pleins de beaux projets à deux.</p>
+<div class="compte"><span id="titre">Nouvel An dans</span><b id="temps">bientôt</b></div>
+<div class="boutons"><button id="b" type="button">Feux d'artifice 🎆</button><button id="m" type="button" class="alt">Couper le son 🔇</button></div>
+<p class="astuce">Touche le ciel pour lancer une fusée ✨</p>
+<section class="transfert">
+<p><strong>Un mot doux pour toi</strong></p>
+<p id="voeu" aria-live="polite">🔒 Ton mot doux est caché.</p>
+<button id="tirer" type="button">Découvrir 💌</button>
+</section>
+<section class="transfert" hidden>
+<p><strong>À votre tour !</strong><br>Écrivez votre nom et envoyez cette carte à vos proches.</p>
+<input id="nom" maxlength="30" placeholder="Votre nom" aria-label="Votre nom">
+<div class="boutons"><button id="copier" type="button">Copier mon lien</button></div>
+<p id="lien" aria-live="polite"></p>
+<p><a id="wa" target="_blank" rel="noopener" hidden>Envoyer par WhatsApp</a></p>
+</section>
+<button id="revoir" type="button" class="alt">Revoir la surprise 💝</button>
+<footer><p class="sign">Avec tout mon amour, Otys</p></footer>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,P=[],B=[];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high'}
+addEventListener('resize',size);size();
+const F=Array.from({length:calm?0:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,v:Math.random()*.7+.3,a:Math.random()*6}));
+function boom(px,py){petard();const col=['#ffd36b','#e5484d','#6cc4ff','#8ee6a8','#ff9be0'][Math.random()*5|0];
+for(let i=0;i<60;i++){const a=i/60*6.283,s=1+Math.random()*3.5;P.push({x:px,y:py,dx:Math.cos(a)*s,dy:Math.sin(a)*s,t:1,col})}}
+const feux=()=>{for(let i=0;i<6;i++)setTimeout(()=>boom(W*(.15+Math.random()*.7),H*(.1+Math.random()*.45)),i*300)};
+document.getElementById('b').onclick=()=>{preparer();feux()};
+(function draw(){x.clearRect(0,0,W,H);x.fillStyle='#f4f7ff';x.globalAlpha=.8;
+for(const f of F){f.y+=f.v;f.a+=.01;f.x+=Math.sin(f.a)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+for(const p of P){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;p.dx*=.98;p.t-=.013;x.globalAlpha=Math.max(p.t,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
+P=P.filter(p=>p.t>0);
+const now=performance.now();
+for(const b of B){const t=now-b.d;if(t<0)continue;const k=1-Math.pow(1-Math.min(t/1100,1),3),apres=Math.max(t-2600,0),
+w=b.w*(.2+.8*k),h=w*b.img.height/b.img.width,
+px=W/2+(b.tx-W/2)*k+Math.sin(t/600+b.a)*5,py=H/2+(b.ty-H/2)*k+(b.ballon?-1:1)*apres*apres*.00045*(.6+b.w/120);
+b.fin=py>H+h||py<-h;x.save();x.translate(px,py);x.rotate(Math.sin(t/700+b.a)*.18);x.globalAlpha=1;
+x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.shadowOffsetY=8;x.drawImage(b.img,-w/2,-w/2,w,h);x.restore()}
+B=B.filter(b=>!b.fin);x.globalAlpha=1;requestAnimationFrame(draw)})();
+const $=id=>document.getElementById(id);
+const net=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function nom(){const m=location.hash.match(/^#de-([A-Za-z0-9-]{1,40})$/),n=m?m[1].replace(/-/g,' '):'';
+$('qui').hidden=!n;$('qui').textContent=n+' vous souhaite';$('annonce').textContent=n?n+' vous a envoyé une surprise !':'Une surprise vous attend !'}
+addEventListener('hashchange',nom);nom();
+/* Jingle Bells (air du domaine public) */
+let au,boucle,joue=false;
+function air(){const N={C:523,D:587,E:659,F:698,G:784};let t=au.currentTime+.05;
+for(const k of 'E1 E1 E2 E1 E1 E2 E1 G1 C1 D1 E4 F1 F1 F1 F1 F1 E1 E1 E1 E1 D1 D1 E1 D2 G2'.split(' ')){const d=k[1]*.24,o=au.createOscillator(),g=au.createGain();o.type='triangle';o.frequency.value=N[k[0]];g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(g).connect(au.destination);o.start(t);o.stop(t+d);t+=d}
+boucle=setTimeout(air,(t-au.currentTime+.8)*1000)}
+function musique(on){joue=on;clearTimeout(boucle);if(au){au.close();au=null}
+if(on){try{au=new(window.AudioContext||window.webkitAudioContext)();air()}catch(e){joue=false}}
+$('m').textContent=joue?'Couper le son 🔇':'Remettre le son 🔊';if(!on&&window.speechSynthesis)speechSynthesis.cancel();if(fx){on?fx.resume():fx.suspend()}}
+$('m').onclick=()=>musique(!joue);
+const TEINTES=[['#ffd0dc','#ee3d6b','#6e0626'],['#ff9a9d','#d3202e','#4d0209'],['#ffc4e6','#d0428f','#4e0a30'],['#ffb3b8','#c4122f','#45000a'],['#ffc4e6','#d0428f','#4e0a30'],['#ffffff','#c3cde0','#55607a']];
+/* chaque objet est dessiné une fois en haute définition, puis réutilisé */
+function sprite(i,ballon){const c=document.createElement('canvas'),S=320;c.width=S;c.height=ballon?520:S;
+const g=c.getContext('2d'),[clair,moyen,sombre]=TEINTES[i],cx=S/2,cy=ballon?170:172,r=ballon?140:132,ry=ballon?162:132;
+if(ballon){g.strokeStyle='#ffffffaa';g.lineWidth=4;g.beginPath();g.moveTo(cx,cy+ry+16);g.bezierCurveTo(cx-40,400,cx+40,440,cx-8,515);g.stroke();
+g.fillStyle=moyen;g.beginPath();g.moveTo(cx,cy+ry-6);g.lineTo(cx-20,cy+ry+22);g.lineTo(cx+20,cy+ry+22);g.fill()}
+const d=g.createRadialGradient(cx-r*.38,cy-ry*.4,r*.04,cx,cy,ry*1.05);
+d.addColorStop(0,clair);d.addColorStop(.42,moyen);d.addColorStop(1,sombre);
+g.fillStyle=d;g.beginPath();
+if(ballon)g.ellipse(cx,cy,r,ry,0,0,7);else{g.moveTo(160,292);g.bezierCurveTo(20,200,10,120,45,75);g.bezierCurveTo(80,32,140,45,160,100);g.bezierCurveTo(180,45,240,32,275,75);g.bezierCurveTo(310,120,300,200,160,292)}g.fill();
+g.save();g.clip();const f=g.createRadialGradient(cx+r*.35,cy+ry*.75,0,cx+r*.35,cy+ry*.75,r*.8);
+f.addColorStop(0,'rgba(255,255,255,.45)');f.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=f;g.fillRect(0,0,S,c.height);
+if(false){g.strokeStyle='rgba(255,224,140,.85)';g.lineWidth=9;for(const o of[-12,18]){g.beginPath();g.ellipse(cx,cy+o-30,r*1.1,r*.34,0,0,3.15);g.stroke()}}g.restore();
+g.save();g.translate(cx-r*.4,cy-ry*.46);g.rotate(-.7);const h=g.createRadialGradient(0,0,0,0,0,r*.3);
+h.addColorStop(0,'rgba(255,255,255,.95)');h.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=h;g.scale(1,.6);g.beginPath();g.arc(0,0,r*.3,0,7);g.fill();g.restore();
+if(false){const m=g.createLinearGradient(cx-30,0,cx+30,0);m.addColorStop(0,'#8a6515');m.addColorStop(.45,'#fff0b0');m.addColorStop(1,'#8a6515');
+g.strokeStyle='#e8cd7a';g.lineWidth=6;g.beginPath();g.arc(cx,20,14,0,7);g.stroke();g.fillStyle=m;g.fillRect(cx-30,28,60,28)}
+return c}
+let SP;
+function boules(){if(calm)return;SP=SP||TEINTES.map((_,i)=>[sprite(i,false),sprite(i,true)]);
+const D=performance.now(),cols=6,rows=Math.ceil(H/W*cols)+1,cw=W/cols,L=[];
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)for(let k=0;k<2;k++){const ballon=Math.random()<.3;
+L.push({ballon,img:SP[Math.random()*6|0][ballon?1:0],tx:(i+Math.random())*cw,ty:(j+Math.random()-.3)*(H/(rows-1)),w:cw*(.6+Math.random()*.9),d:D+Math.random()*500,a:Math.random()*6.28})}
+B=L.sort((p,q)=>p.w-q.w)}
+/* cri de joie : clameur de foule + voix française du téléphone */
+const voix=window.speechSynthesis;let finCri;
+/* bruitages : explosions, sifflements, crépitements et voix de foule */
+let fx,sortie,bruit;
+function preparer(){if(fx){fx.resume();return}try{fx=new(window.AudioContext||window.webkitAudioContext)();
+sortie=fx.createDynamicsCompressor();sortie.connect(fx.destination);
+bruit=fx.createBuffer(1,fx.sampleRate*2,fx.sampleRate);const d=bruit.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){fx=null}}
+function enveloppe(t,fort,monte,duree){const g=fx.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(fort,t+monte);g.gain.exponentialRampToValueAtTime(.001,t+duree);g.connect(sortie);return g}
+function souffle(t,type,freq,fort,monte,duree){const s=fx.createBufferSource(),f=fx.createBiquadFilter();s.buffer=bruit;f.type=type;f.frequency.value=freq;s.connect(f).connect(enveloppe(t,fort,monte,duree));s.start(t,Math.random(),duree)}
+function note(t,type,de,a,duree,cible){const o=fx.createOscillator();o.type=type;o.frequency.setValueAtTime(de,t);o.frequency.exponentialRampToValueAtTime(a,t+duree);o.connect(cible);o.start(t);o.stop(t+duree)}
+function petard(){if(!fx||!joue)return;const t=fx.currentTime;
+note(t,'sine',500,1900,.35,enveloppe(t,.12,.05,.35));          /* sifflement */
+const e=t+.35;note(e,'sine',150,35,.6,enveloppe(e,.9,.01,.6));   /* détonation */
+souffle(e,'lowpass',900,.8,.01,.9);
+for(let i=0;i<28;i++)souffle(e+.15+Math.random()*1.1,'highpass',3000,.25*Math.random()+.05,.002,.04)} /* crépitements */
+function clameur(){if(!fx||!joue)return;const t=fx.currentTime;
+for(let i=0;i<24;i++){const d=t+Math.random()*.35,dur=1.3+Math.random()*1.2,h=(i%2?230:125)*(.85+Math.random()*.4),sortieVoix=enveloppe(d,.09,.18,dur);
+const melange=fx.createGain();for(const [f,q] of [[750,6],[1200,8],[2600,10]]){const b=fx.createBiquadFilter();b.type='bandpass';b.frequency.value=f*(.9+Math.random()*.2);b.Q.value=q;melange.connect(b).connect(sortieVoix)}
+const o=fx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(h,d);o.frequency.linearRampToValueAtTime(h*1.45,d+.4);o.frequency.linearRampToValueAtTime(h*1.1,d+dur);o.connect(melange);o.start(d);o.stop(d+dur)}
+souffle(t,'bandpass',1400,.25,.3,2.5);
+for(let i=0;i<90;i++)souffle(t+.4+Math.random()*2.6,'bandpass',1800+Math.random()*1500,.2,.002,.03)} /* applaudissements */
+function crier(){clameur();const el=$('cri');el.textContent='Joyeux Noël\nmon amour !';el.hidden=false;clearTimeout(finCri);finCri=setTimeout(()=>el.hidden=true,3500);
+if(!voix)return;voix.cancel();const u=new SpeechSynthesisUtterance('Joyeux Noël mon amour ! Et bonne année !');u.lang='fr-FR';u.volume=1;u.pitch=1.3;u.rate=1;
+const v=voix.getVoices().find(v=>v.lang.toLowerCase().startsWith('fr'));if(v)u.voice=v;voix.speak(u)}
+$('ouvrir').onclick=()=>{preparer();
+/* les téléphones exigent que la voix soit activée pendant le toucher */
+if(voix){voix.getVoices();const z=new SpeechSynthesisUtterance(' ');z.volume=0;voix.speak(z)}$('ouvrir').hidden=true;$('sur').hidden=true;musique(true);
+try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}
+let n=5;const el=$('decompte');el.hidden=false;el.textContent=n;
+const t=setInterval(()=>{if(--n>0){el.textContent=n;return}clearInterval(t);boules();feux();crier();
+setTimeout(()=>{$('intro').hidden=true;scrollTo(0,0)},900)},1000)};
+$('intro').style.display='';
+const st=document.createElement('style');st.textContent='#intro[hidden]{display:none}';document.head.appendChild(st);
+function compte(){const r=new Date(2027,0,1)-new Date();if(r<=0){$('titre').textContent="C'est le Nouvel An !";$('temps').textContent='Bonne année 2027 🥳';return}
+const s=Math.floor(r/1000);$('temps').textContent=`${s/86400|0} j ${s/3600%24|0} h ${s/60%60|0} min ${s%60} s`}
+compte();setInterval(compte,1000);
+const base=(!location.hostname||/claude/.test(location.hostname))?'https://claude.ai/artifact/9v2aSqXvKgVXQCTJCQ9Nef':location.origin+location.pathname;
+function lien(){const n=net($('nom').value).slice(0,30);return base+(n?'#de-'+n:'')}
+$('nom').oninput=()=>{const ok=!!net($('nom').value);$('lien').textContent='';$('wa').hidden=!ok;$('wa').href='https://wa.me/?text='+encodeURIComponent('🎄 Une surprise pour toi : '+lien())};
+$('copier').onclick=()=>{if(!net($('nom').value)){$('lien').textContent='Écrivez d\'abord votre nom.';return}
+const u=lien(),montre=()=>$('lien').textContent=u;
+try{navigator.clipboard.writeText(u).then(()=>$('lien').textContent='Lien copié : '+u,montre)}catch(e){montre()}};
+/* Vœu au hasard, sans répéter le précédent */
+const V=['Avec toi, chaque jour ressemble à une fête.','Ton sourire est ma plus belle lumière de Noël.','En 2027, je veux encore marcher à tes côtés.','Tu es ma paix et ma joie.','Merci d\'être là, tout simplement.','Je pense à toi plus que tu ne le crois.'];
+let iv=-1;$('tirer').onclick=()=>{iv=(iv+1+Math.floor(Math.random()*(iv<0?V.length:V.length-1)))%V.length;$('voeu').textContent=V[iv];boom(W/2,H*.35)};
+addEventListener('click',e=>{if($('intro').hidden&&!calm&&!e.target.closest('button,input,a,section'))boom(e.clientX,e.clientY)});
+$('revoir').onclick=()=>{voix&&voix.cancel();$('cri').hidden=true;musique(false);B=[];P=[];$('voeu').textContent='🔒 Ton mot doux est caché.';iv=-1;$('decompte').hidden=true;$('ouvrir').hidden=false;$('sur').hidden=false;$('intro').hidden=false;scrollTo(0,0)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){voix&&voix.cancel();if(joue)musique(false)}});
+</script>
+</body>
+</html>
